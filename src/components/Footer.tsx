@@ -44,11 +44,13 @@ export function Footer() {
         <div className="space-y-3">
           <Logo onDark className="text-cream" />
           <p className="max-w-xs text-[14px] leading-relaxed">{site.tagline}</p>
+          {(contact.phone || contact.email) && (
           <p className="font-mono text-[13px]">
             {contact.phone && <a href={telHref(contact.phone)} className="hover:text-cream">{contact.phone}</a>}
             {contact.phone && contact.email && <br />}
             {contact.email && <a href={`mailto:${contact.email}`} className="hover:text-cream">{contact.email}</a>}
           </p>
+          )}
           <Link href="/contact" className="inline-block text-[14px] font-semibold text-brand underline-offset-4 hover:underline">
             Ask us anything →
           </Link>
@@ -72,7 +74,7 @@ export function Footer() {
       <div className="border-t border-cream/10">
         <div className="wrap flex flex-col gap-2 py-5 text-[12px] text-cream/60 sm:flex-row sm:justify-between">
           <span>© {new Date().getFullYear()} {site.name}. Denver, Colorado.</span>
-          <span>Prices include Colorado rental fees at checkout. Rentals over 30 days are exempt.</span>
+          <span>Prices include tax and Colorado rental fees. Rentals over 30 days skip the daily fees.</span>
         </div>
       </div>
     </footer>
