@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { getFleet, getFleetCar } from "@/lib/fleet";
-import { CarSilhouette } from "@/components/CarSilhouette";
+import { CarPhoto } from "@/components/CarPhoto";
 import { QuoteWidget } from "@/components/QuoteWidget";
 import { JsonLd } from "@/components/JsonLd";
 import { CarCard } from "@/components/CarCard";
@@ -54,12 +54,17 @@ export default async function CarPage({
       </nav>
       <section className="wrap mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0">
-          <div className="relative flex aspect-[16/9] items-end justify-center rounded-xl bg-gradient-to-b from-[#f1f0ee] to-[#dedcd8] px-10 pb-6">
-            <CarSilhouette body={car.body} className="w-[70%] text-ink" />
-            <span className="absolute left-4 top-4 rounded-full bg-panel/90 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-              Photo shoot coming
-            </span>
-          </div>
+          <CarPhoto car={car} priority className="aspect-[16/9] rounded-xl" />
+          {car.photos && car.photos.length > 1 && (
+            <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
+              {car.photos.slice(1, 9).map((src, i) => (
+                <li key={src}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- owner photos come from any host */}
+                  <img src={src} alt={`${car.name}, photo ${i + 2}`} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" />
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="mt-8">
             <p className="eyebrow mb-2">{car.year} · {car.drive} · {car.seats} seats</p>
             <h1 className="font-display text-[34px] font-semibold leading-tight sm:text-[44px]">{car.name}</h1>
@@ -93,15 +98,13 @@ export default async function CarPage({
               <p className="text-[15px] text-ink-soft">{car.bestFor.join(" · ")}</p>
             </div>
           </div>
-          <div className="mt-10 rounded-lg border border-dashed border-line p-5 text-[15px] text-ink-soft">
-            <h2 className="mb-1 font-display text-[18px] font-semibold text-ink">Reviews for this car</h2>
-            Guest reviews appear here after their trips.
-            {site.turo.profileUrl && (
-              <> Meanwhile, see <a className="underline" href={site.turo.profileUrl} target="_blank" rel="noopener noreferrer">our reviews on Turo</a>.</>
-            )}
-          </div>
+          {site.turo.profileUrl && (
+            <p className="mt-10 text-[15px] text-ink-soft">
+              See what guests say about this car in <a className="font-semibold text-ink underline" href={site.turo.profileUrl} target="_blank" rel="noopener noreferrer">our reviews on Turo</a>.
+            </p>
+          )}
         </div>
-        <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+        <aside id="price" className="min-w-0 scroll-mt-20 lg:sticky lg:top-24 lg:self-start">
           <QuoteWidget car={car} initial={{ start: s("start"), end: s("end"), zone: s("zone") }} bookingEngineUrl={site.bookingEngineUrl} />
         </aside>
       </section>
@@ -111,6 +114,12 @@ export default async function CarPage({
           {(await getFleet()).filter((c) => c.slug !== car.slug).slice(0, 3).map((c) => <CarCard key={c.slug} car={c} />)}
         </div>
       </section>
+      <div className="h-20 lg:hidden" aria-hidden="true" />
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:hidden">
+        <a href="#price" className="btn-brand w-full py-3 text-[16px]">
+          Check dates and price · from ${car.dailyRate}/day
+        </a>
+      </div>
       <JsonLd data={carSchema(car)} />
       <JsonLd data={breadcrumbSchema([{ name: "Cars", path: "/cars" }, { name: car.name, path: `/cars/${car.slug}` }])} />
     </>

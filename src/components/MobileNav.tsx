@@ -29,6 +29,13 @@ export function MobileNav({ items }: { items: { href: string; label: string }[] 
               </li>
             ))}
           </ul>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-muted">
+            {[["/guides", "Guides"], ["/tools", "Trip tools"], ["/contact", "Ask a question"]].map(([href, label]) => (
+              <Link key={href} href={href} onClick={() => setOpen(false)} className="underline underline-offset-4">
+                {label}
+              </Link>
+            ))}
+          </p>
           <Link href="/cars" onClick={() => setOpen(false)} className="btn-brand mt-4 w-full">
             Book a car
           </Link>

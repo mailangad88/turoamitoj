@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { listBookings } from "@/lib/bookings";
 import { listFleet } from "@/lib/fleet";
+import { listLeads } from "@/lib/leads";
 import { getDb } from "@/lib/db/client";
 import { formatDenver } from "@/lib/time";
 import { AdminTitle, Panel, TextLink } from "@/components/admin/ui";
@@ -10,9 +11,13 @@ export default async function Overview() {
   const db = await getDb().catch(() => null);
   const fleet = await listFleet();
   const names = Object.fromEntries(fleet.map((c) => [c.slug, c.name]));
-  const [requests, upcoming] = db
-    ? await Promise.all([listBookings({ status: "request", upcomingOnly: true }), listBookings({ status: "confirmed", upcomingOnly: true })])
-    : [[], []];
+  const [requests, upcoming, openLeads] = db
+    ? await Promise.all([
+        listBookings({ status: "request", upcomingOnly: true }),
+        listBookings({ status: "confirmed", upcomingOnly: true }),
+        listLeads({ openOnly: true }),
+      ])
+    : [[], [], []];
 
   // Pickups and returns in the next two weeks, in time order.
   const now = Date.now();
@@ -30,8 +35,9 @@ export default async function Overview() {
   return (
     <>
       <AdminTitle title="Overview" sub={formatDenver(new Date(), { weekday: "long", month: "long", day: "numeric" })} />
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="New requests" value={requests.length} href="/admin/bookings?status=request" highlight={requests.length > 0} />
+        <Stat label="Messages to answer" value={openLeads.length} href="/admin/leads" highlight={openLeads.length > 0} />
         <Stat label="Out on a trip now" value={onTripNow} href="/admin/calendar" />
         <Stat label="Cars listed" value={fleet.filter((c) => c.active).length} href="/admin/fleet" />
       </div>

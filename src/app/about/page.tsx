@@ -1,7 +1,8 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { photos } from "@/data/photos";
-import { site } from "@/config/site";
+import { contact, site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -29,9 +30,10 @@ export default function Page() {
         </div>
         <aside className="card h-fit p-5 text-[15px]">
           <h2 className="font-display text-[18px] font-semibold">Contact</h2>
-          <p className="mt-3 select-all font-mono">{site.phone}</p>
-          <p className="select-all font-mono">{site.email}</p>
+          {contact.phone && <p className="mt-3 select-all font-mono">{contact.phone}</p>}
+          {contact.email && <p className="select-all font-mono">{contact.email}</p>}
           <p className="mt-3 text-ink-soft">{site.hours}</p>
+          <Link href="/contact" className="btn-ghost mt-4 w-full">Send us a message</Link>
         </aside>
       </section>
     </>

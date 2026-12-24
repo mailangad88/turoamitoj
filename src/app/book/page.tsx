@@ -4,6 +4,8 @@ import { getFleetCar } from "@/lib/fleet";
 import { getZone } from "@/data/zones";
 import { BookingForm } from "@/components/BookingForm";
 import { quote, rentalDays, usd, type AddOnId } from "@/lib/pricing";
+import { conflicts } from "@/lib/bookings";
+import { fromDenverLocal } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Request a car", robots: { index: false } };
 
@@ -24,6 +26,22 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
       </section>
     );
   }
+  // Check the calendar now, so nobody fills in the form for a car that's already out.
+  const startsAt = fromDenverLocal(s("start"));
+  const endsAt = fromDenverLocal(s("end"));
+  const clash = startsAt && endsAt ? await conflicts(car.slug, startsAt, endsAt).catch(() => []) : [];
+  if (clash.length) {
+    return (
+      <section className="wrap py-20">
+        <h1 className="font-display text-[34px] font-semibold">The {car.name} is booked for part of those dates</h1>
+        <p className="mt-3 max-w-xl text-ink-soft">Try a few days either side, or see which other cars are free for the same trip.</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href={`/cars?${new URLSearchParams({ start: s("start"), end: s("end"), zone: zone.id })}`} className="btn-brand">See other cars for these dates</Link>
+          <Link href={`/cars/${car.slug}`} className="btn-ghost">Pick new dates</Link>
+        </div>
+      </section>
+    );
+  }
   const fee = zone.fee ?? 0;
   const q = quote({ car, days, deliveryFee: fee, returnFee: fee, addOns: addons as AddOnId[] });
   const fmt = (v: string) => new Date(v).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -33,7 +51,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
       <div className="min-w-0">
         <p className="eyebrow mb-2">Step 1 of 2 · Request</p>
         <h1 className="font-display text-[34px] font-semibold leading-tight">Request the {car.name}</h1>
-        <p className="mb-8 mt-2 text-ink-soft">Tell us who&apos;s driving. We hold the car while we confirm.</p>
+        <p className="mb-8 mt-2 text-ink-soft">Takes about a minute. No payment now: we confirm the car first, usually within the hour.</p>
         <BookingForm car={car.slug} start={s("start")} end={s("end")} zone={zone.id} addons={addons} needsAddress={zone.id !== "pickup"} />
       </div>
       <aside className="card h-fit p-5 text-[14px]">

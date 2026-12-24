@@ -3,8 +3,9 @@
 import { useActionState } from "react";
 import type { FormState } from "@/app/admin/actions";
 import type { FleetCar } from "@/lib/fleet";
+import { PhotoField } from "./PhotoField";
 
-export function CarForm({ action, car, isNew }: { action: (s: FormState, f: FormData) => Promise<FormState>; car: FleetCar; isNew: boolean }) {
+export function CarForm({ action, car, isNew, uploadsEnabled = false }: { action: (s: FormState, f: FormData) => Promise<FormState>; car: FleetCar; isNew: boolean; uploadsEnabled?: boolean }) {
   const [state, formAction, pending] = useActionState<FormState, FormData>(action, {});
   return (
     <form action={formAction} className="space-y-8">
@@ -39,6 +40,13 @@ export function CarForm({ action, car, isNew }: { action: (s: FormState, f: Form
         </F>
         <F label="Web address" hint={`/cars/${car.slug || "…"}`}>
           <input name="slug" defaultValue={car.slug} required className="field font-mono text-[14px]" placeholder="jeep-grand-cherokee-l" />
+        </F>
+      </Section>
+
+      <Section title="Photos">
+        <PhotoField initial={car.photos ?? []} slug={car.slug} uploadsEnabled={uploadsEnabled} />
+        <F label="Paint color for the silhouette" hint="Used only while there are no photos">
+          <input name="swatch" type="color" defaultValue={car.swatch || "#111111"} className="field h-11 p-1" />
         </F>
       </Section>
 

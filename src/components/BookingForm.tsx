@@ -28,6 +28,8 @@ export function BookingForm(props: Props) {
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong. Try again or call us.");
       setState("sent");
+      window.va?.("event", { name: "Booking request", data: { car: props.car, zone: props.zone } });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
       setState("error");

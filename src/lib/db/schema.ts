@@ -34,6 +34,18 @@ const ddl = [
   )`,
   `create index if not exists bookings_car_time on bookings (car_slug, starts_at, ends_at)`,
   `create index if not exists bookings_status on bookings (status, starts_at)`,
+  `create table if not exists leads (
+    id text primary key,
+    kind text not null default 'question',
+    name text not null default '',
+    email text not null default '',
+    phone text not null default '',
+    message text not null default '',
+    page text not null default '',
+    handled boolean not null default false,
+    created_at timestamptz not null default now()
+  )`,
+  `create index if not exists leads_created on leads (handled, created_at desc)`,
 ];
 
 export async function ensureSchema(db: Db) {

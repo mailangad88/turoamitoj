@@ -1,7 +1,7 @@
+import { ContactForm } from "@/components/ContactForm";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { photos } from "@/data/photos";
-import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Business, film crew and long-term rentals",
@@ -28,9 +28,8 @@ export default function Page() {
         </ul>
         <div className="card h-fit p-6">
           <h2 className="font-display text-[20px] font-semibold">Ask for a quote</h2>
-          <p className="mt-2 text-[15px] text-ink-soft">Email us with dates, number of vehicles and where you need them.</p>
-          <p className="mt-4 select-all font-mono text-[15px]">{site.email}</p>
-          <p className="select-all font-mono text-[15px]">{site.phone}</p>
+          <p className="mb-4 mt-2 text-[15px] text-ink-soft">Tell us the dates, how many vehicles and where you need them.</p>
+          <ContactForm kind="business" button="Get a quote" placeholder="Dates, number of vehicles, drop-off address…" />
         </div>
       </section>
     </>

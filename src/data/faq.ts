@@ -15,7 +15,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "What fees will I see at checkout?",
-    a: `Your rate, any add-ons and delivery, Colorado and Denver sales tax, and Colorado's per-day rental fees ($${(coloradoFees.dailyRentalFee + coloradoFees.congestionImpactFee).toFixed(2)} a day for ${coloradoFees.effective}). Rentals over 30 days are exempt from the daily fees and short-term sales tax. We show the all-in total before you book.`,
+    a: `Your rate, any add-ons and delivery, Colorado and Denver sales tax, and Colorado's per-day rental fees ($${(coloradoFees.dailyRentalFee + coloradoFees.congestionImpactFee).toFixed(2)} a day for ${coloradoFees.effective}). Rentals over 30 days are exempt from the daily fees. We show the all-in total before you book.`,
   },
   {
     q: "Do you deliver to Denver International Airport?",

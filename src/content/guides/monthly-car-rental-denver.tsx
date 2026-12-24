@@ -24,8 +24,7 @@ export default function Body() {
       <h2>Why 31 days is cheaper than 30</h2>
       <p>
         Colorado charges a per-day rental fee and a congestion impact fee on rentals of 30 days or less: ${daily} a day
-        for {coloradoFees.effective}. Rentals longer than 30 consecutive days to the same person are exempt, and so is
-        short-term sales tax. On a 30-day rental those fees alone add over $160. Book 31 days and they disappear.
+        for {coloradoFees.effective}. Rentals longer than 30 consecutive days to the same person are exempt. On a 30-day rental those fees alone add over $160. Book 31 days and they disappear.
       </p>
       <h2>What&apos;s included</h2>
       <ul>

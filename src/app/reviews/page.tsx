@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   title: "Reviews",
   description: "Guest reviews of our Denver car rentals, plus our record on Turo and Google.",
   alternates: { canonical: "/reviews" },
+  // Kept out of search until there are real reviews to show.
+  robots: site.turo.profileUrl || site.google.profileUrl ? undefined : { index: false },
 };
 
 // First-party reviews will come from the booking system after each trip. No reviews are invented here.

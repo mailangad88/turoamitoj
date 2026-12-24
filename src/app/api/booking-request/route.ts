@@ -7,6 +7,7 @@ import { getDb } from "@/lib/db/client";
 import { fromDenverLocal } from "@/lib/time";
 import { getZone } from "@/data/zones";
 import { quote, rentalDays, usd, type AddOnId } from "@/lib/pricing";
+import { emailOwner, pushOwner, sendEmail } from "@/lib/notify";
 
 export async function POST(req: Request) {
   let body: unknown;
@@ -86,21 +87,34 @@ export async function POST(req: Request) {
     }
   }
 
-  const key = process.env.RESEND_API_KEY;
-  const to = process.env.BOOKING_NOTIFY_EMAIL;
-  const from = process.env.BOOKING_FROM_EMAIL;
-  let emailed = false;
-  if (key && to && from) {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to, reply_to: r.email, subject: `Booking request: ${car.name}, ${days} days`, text: summary }),
-    });
-    emailed = res.ok;
-    if (!res.ok) console.error("Resend failed", res.status, await res.text());
-  } else {
+  const [emailed, pushed] = await Promise.all([
+    emailOwner(`Booking request: ${car.name}, ${days} days`, summary, r.email),
+    pushOwner(`New request: ${car.name}`, `${r.start.replace("T", " ")} to ${r.end.replace("T", " ")} · ${days} days · ${usd(q.total)}`, `${site.url}/admin/bookings?status=request`),
+  ]);
+  if (!saved && !emailed && !pushed) {
+    console.warn("Booking request was neither saved nor sent; it exists only in this log line.");
     console.log(summary);
+    if (process.env.VERCEL_ENV === "production")
+      return NextResponse.json({ ok: false, error: "We couldn't send that just now. Please try again in a minute." }, { status: 503 });
+    return NextResponse.json({ ok: true, emailed, saved });
   }
-  if (!saved && !emailed) console.warn("Booking request was neither saved nor emailed; it exists only in this log line.");
+  // A receipt for the guest, so they know the request landed and what happens next.
+  await sendEmail({
+    to: r.email,
+    replyTo: process.env.BOOKING_NOTIFY_EMAIL || undefined,
+    subject: `We got your request for the ${car.name}`,
+    text: [
+      `Hi ${r.name.split(" ")[0]},`,
+      "",
+      `Thanks for choosing ${site.name}. We're checking the ${car.name} for ${r.start.replace("T", " ")} to ${r.end.replace("T", " ")} (${days} days).`,
+      `Quoted total: ${usd(q.total)}, plus a refundable ${usd(q.deposit)} deposit hold.`,
+      "",
+      "We'll confirm by text or email, usually within an hour during the day. Once the car is confirmed you'll get a secure link to verify your license and pay. Nothing is charged before then.",
+      "",
+      "Reply to this email if anything changes.",
+      "",
+      site.name,
+    ].join("\n"),
+  });
   return NextResponse.json({ ok: true, emailed, saved });
 }

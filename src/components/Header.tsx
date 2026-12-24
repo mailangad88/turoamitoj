@@ -7,8 +7,7 @@ export const nav = [
   { href: "/ski-rental-denver", label: "Ski trips" },
   { href: "/monthly-car-rental-denver", label: "Monthly" },
   { href: "/delivery-areas", label: "Delivery" },
-  { href: "/guides", label: "Guides" },
-  { href: "/tools", label: "Tools" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 export function Header() {
@@ -35,7 +34,7 @@ export function Header() {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <Link href="/cars" className="btn-brand hidden px-4 py-2 sm:inline-flex">
+            <Link href="/cars" className="btn-brand px-4 py-2">
               Book a car
             </Link>
             <MobileNav items={nav} />

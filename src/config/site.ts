@@ -28,6 +28,14 @@ export const site = {
   bookingEngineUrl: process.env.NEXT_PUBLIC_BOOKING_ENGINE_URL || null,
 };
 
+// Placeholder contact details stay off the public pages, so guests never call a fake number.
+export const contact = {
+  phone: /555-01\d\d/.test(site.phone) ? null : site.phone,
+  email: /example\.(com|org|net)$/.test(site.email) ? null : site.email,
+};
+export const telHref = (phone: string) => `tel:+1${phone.replace(/\D/g, "").replace(/^1/, "")}`;
+export const smsHref = (phone: string) => `sms:+1${phone.replace(/\D/g, "").replace(/^1/, "")}`;
+
 // Colorado fees, July 2026 to June 2027 (Colorado DOR). Both adjust each July.
 // Apply to rentals of 30 days or less. Filed monthly on form DR 1777.
 export const coloradoFees = {

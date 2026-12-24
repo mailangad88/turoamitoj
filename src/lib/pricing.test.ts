@@ -31,10 +31,10 @@ describe("quote", () => {
     expect(q.subtotal).toBe(700 - 105 + 90);
   });
 
-  it("drops daily fees and tax past 30 days", () => {
+  it("drops the daily fees past 30 days but keeps sales tax", () => {
     const q = quote({ car, days: 31, deliveryFee: 0, returnFee: 0, addOns: [] });
     expect(q.coloradoFees).toBe(0);
-    expect(q.tax).toBe(0);
-    expect(q.total).toBe(3100 - 930);
+    expect(q.tax).toBeCloseTo((3100 - 930) * 0.0881);
+    expect(q.total).toBeCloseTo((3100 - 930) * 1.0881);
   });
 });

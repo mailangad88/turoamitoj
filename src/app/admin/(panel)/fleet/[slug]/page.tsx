@@ -40,7 +40,7 @@ export default async function EditCar({ params }: { params: Promise<{ slug: stri
       </p>
       <AdminTitle title={isNew ? "Add a car" : car.name} sub={isNew ? "New cars start hidden, so you can finish the details before guests see it." : undefined} />
       <div className="max-w-3xl">
-        <CarForm action={saveCarAction} car={car} isNew={isNew} />
+        <CarForm action={saveCarAction} car={car} isNew={isNew} uploadsEnabled={Boolean(process.env.BLOB_READ_WRITE_TOKEN)} />
       </div>
     </>
   );

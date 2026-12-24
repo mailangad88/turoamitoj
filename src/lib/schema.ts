@@ -1,4 +1,4 @@
-import { site } from "@/config/site";
+import { contact, site } from "@/config/site";
 import type { Car } from "@/data/cars";
 
 export const abs = (path: string) => new URL(path, site.url).toString();
@@ -10,8 +10,8 @@ export function businessSchema() {
     name: site.name,
     description: site.description,
     url: site.url,
-    telephone: site.phone,
-    email: site.email,
+    ...(contact.phone ? { telephone: contact.phone } : {}),
+    ...(contact.email ? { email: contact.email } : {}),
     areaServed: ["Denver", "Aurora", "Lakewood", "Boulder", "Golden"].map((name) => ({ "@type": "City", name })),
     address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, addressCountry: "US" },
     openingHours: "Mo-Su 06:00-22:00",
@@ -25,6 +25,7 @@ export function carSchema(car: Car) {
     name: `${car.year} ${car.name} rental in Denver`,
     description: car.summary,
     url: abs(`/cars/${car.slug}`),
+    ...(car.photos?.length ? { image: car.photos.slice(0, 5) } : {}),
     brand: { "@type": "Brand", name: car.name.split(" ")[0] },
     offers: {
       "@type": "Offer",

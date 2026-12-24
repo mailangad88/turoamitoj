@@ -67,9 +67,10 @@ export function quote(input: QuoteInput): Quote {
   if (input.returnFee > 0) lines.push({ label: "Return pickup", amount: input.returnFee });
 
   const subtotal = round(lines.reduce((s, l) => s + l.amount, 0));
-  // Rentals over 30 days are exempt from Colorado's daily fees and short-term sales tax.
+  // Rentals over 30 days are exempt from Colorado's daily fees. Sales tax still applies to rentals of any
+  // length (Colorado taxes vehicle leases of 36 months or less), so it's always quoted.
   const shortTerm = days <= coloradoFees.maxDaysSubjectToFee;
-  const tax = shortTerm ? round(subtotal * salesTaxRate) : 0;
+  const tax = round(subtotal * salesTaxRate);
   const coFees = shortTerm ? round((coloradoFees.dailyRentalFee + coloradoFees.congestionImpactFee) * days) : 0;
 
   return {

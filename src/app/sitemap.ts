@@ -5,8 +5,8 @@ import { abs } from "@/lib/schema";
 
 const staticPaths = [
   "/", "/cars", "/ski-rental-denver", "/monthly-car-rental-denver", "/red-rocks", "/rmnp", "/dia-car-delivery",
-  "/delivery-areas", "/pricing-and-policies", "/reviews", "/guides", "/tools", "/tools/traction-law-checker",
-  "/tools/ski-trip-estimator", "/tools/turo-vs-direct", "/business", "/about", "/faq", "/credits",
+  "/delivery-areas", "/pricing-and-policies", "/guides", "/tools", "/tools/traction-law-checker",
+  "/tools/ski-trip-estimator", "/tools/turo-vs-direct", "/business", "/about", "/contact", "/faq", "/credits",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

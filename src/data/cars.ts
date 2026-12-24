@@ -19,6 +19,10 @@ export type Car = {
   bestFor: string[];
   color: string;
   depositTier: "standard" | "premium";
+  /** Photo URLs, first one is the cover. Added in the admin; the silhouette shows until there is one. */
+  photos?: string[];
+  /** CSS color for the silhouette, close to the real paint. */
+  swatch?: string;
 };
 
 export const cars: Car[] = [
@@ -27,6 +31,7 @@ export const cars: Car[] = [
     name: "Jeep Grand Cherokee L",
     year: 2022,
     color: "Dark purple",
+    swatch: "#3b2a45",
     body: "suv",
     drive: "4WD",
     seats: 7,
@@ -47,6 +52,7 @@ export const cars: Car[] = [
     name: "Jeep Wrangler Unlimited Willys",
     year: 2022,
     color: "Dark grey",
+    swatch: "#3d4044",
     body: "boxy",
     drive: "4WD",
     seats: 5,

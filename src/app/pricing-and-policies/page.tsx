@@ -20,7 +20,7 @@ export default function Page() {
           <ul>{lengthDiscounts.slice().reverse().map((d) => <li key={d.label}><strong>{d.label}</strong> ({d.minDays}+ days): {d.rate * 100}% off the daily rate</li>)}</ul>
           <h2>Taxes and Colorado fees</h2>
           <p>
-            Rentals of 30 days or less include Colorado and Denver sales tax, plus Colorado&apos;s daily vehicle rental fee (${coloradoFees.dailyRentalFee.toFixed(2)}) and congestion impact fee (${coloradoFees.congestionImpactFee.toFixed(2)}), ${perDay} a day in total for {coloradoFees.effective}. Rentals over 30 consecutive days are exempt.
+            Every price includes Colorado and Denver sales tax. Rentals of 30 days or less also include Colorado&apos;s daily vehicle rental fee (${coloradoFees.dailyRentalFee.toFixed(2)}) and congestion impact fee (${coloradoFees.congestionImpactFee.toFixed(2)}), ${perDay} a day in total for {coloradoFees.effective}. Rentals over 30 consecutive days are exempt from those daily fees.
           </p>
           <h2>Deposit</h2>
           <p>${deposit.premium} for our 4x4s. It&apos;s a hold on your card placed 24 hours before pickup and released after check-in, usually within 3 business days.</p>

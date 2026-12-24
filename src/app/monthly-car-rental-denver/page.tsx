@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SeasonalPage } from "@/components/SeasonalPage";
+import { ContactForm } from "@/components/ContactForm";
 import { photos } from "@/data/photos";
 import { coloradoFees } from "@/config/site";
 
@@ -38,8 +39,8 @@ export default function Page() {
           heading: "Why 31 days costs less than 30",
           body: (
             <p>
-              Colorado charges ${perDay} a day in rental fees ({coloradoFees.effective}) on rentals of 30 days or less, and short-term
-              rentals carry sales tax. Rentals over 30 consecutive days are exempt from both. Our prices show the difference
+              Colorado charges ${perDay} a day in rental fees ({coloradoFees.effective}) on rentals of 30 days or less. Rentals over
+              30 consecutive days are exempt. Our prices show the difference
               automatically. More in the <Link href="/guides/monthly-car-rental-denver">monthly rental guide</Link>.
             </p>
           ),
@@ -48,8 +49,8 @@ export default function Page() {
       aside={
         <div className="card p-5">
           <h2 className="font-display text-[18px] font-semibold">Need a quote for 2+ months?</h2>
-          <p className="mt-2 text-[14px] text-ink-soft">Corporate, insurance and long-stay rates on request.</p>
-          <Link href="/business" className="btn-ghost mt-4 w-full">Ask for a quote</Link>
+          <p className="mb-4 mt-2 text-[14px] text-ink-soft">Corporate, insurance and long-stay rates. We reply the same day.</p>
+          <ContactForm kind="monthly" button="Get my monthly quote" placeholder="Start date, how many months, where you'll be staying…" />
         </div>
       }
       faqs={[

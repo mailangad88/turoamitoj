@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/config/site";
+import { contact, site, telHref } from "@/config/site";
 import { Logo } from "./Logo";
 
 const cols = [
@@ -27,6 +27,7 @@ const cols = [
     title: "Company",
     links: [
       ["/about", "About"],
+      ["/contact", "Contact"],
       ["/reviews", "Reviews"],
       ["/delivery-areas", "Delivery areas"],
       ["/pricing-and-policies", "Pricing and policies"],
@@ -44,10 +45,13 @@ export function Footer() {
           <Logo onDark className="text-cream" />
           <p className="max-w-xs text-[14px] leading-relaxed">{site.tagline}</p>
           <p className="font-mono text-[13px]">
-            {site.phone}
-            <br />
-            {site.email}
+            {contact.phone && <a href={telHref(contact.phone)} className="hover:text-cream">{contact.phone}</a>}
+            {contact.phone && contact.email && <br />}
+            {contact.email && <a href={`mailto:${contact.email}`} className="hover:text-cream">{contact.email}</a>}
           </p>
+          <Link href="/contact" className="inline-block text-[14px] font-semibold text-brand underline-offset-4 hover:underline">
+            Ask us anything →
+          </Link>
           <p className="text-[13px]">{site.hours}</p>
         </div>
         {cols.map((c) => (

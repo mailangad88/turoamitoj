@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, CarFront, Inbox, LayoutDashboard, Tag } from "lucide-react";
+import { CalendarDays, CarFront, Inbox, LayoutDashboard, MessageSquare, Tag } from "lucide-react";
 
 const items = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/bookings", label: "Bookings", icon: Inbox },
+  { href: "/admin/leads", label: "Messages", icon: MessageSquare },
   { href: "/admin/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/admin/fleet", label: "Fleet", icon: CarFront },
   { href: "/admin/pricing", label: "Pricing", icon: Tag },

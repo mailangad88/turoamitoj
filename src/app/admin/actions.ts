@@ -8,6 +8,7 @@ import { authConfigured, createSession, passwordMatches, SESSION_COOKIE, SESSION
 import { requireAdmin } from "@/lib/admin-guard";
 import { conflicts, createBooking, deleteBooking, getBooking, sources, statuses, updateBooking, type BookingStatus } from "@/lib/bookings";
 import { listFleet, saveCar } from "@/lib/fleet";
+import { setLeadHandled } from "@/lib/leads";
 import { formatDenver, fromDenverLocal } from "@/lib/time";
 import type { Car } from "@/data/cars";
 
@@ -171,6 +172,8 @@ const carForm = z.object({
   highlights: z.string().default(""),
   bestFor: z.string().default(""),
   sortOrder: z.coerce.number().int().default(0),
+  photos: z.string().default(""),
+  swatch: z.string().regex(/^#[0-9a-f]{6}$/i).optional().catch(undefined),
 });
 
 export async function saveCarAction(_: FormState, form: FormData): Promise<FormState> {
@@ -198,6 +201,8 @@ export async function saveCarAction(_: FormState, form: FormData): Promise<FormS
     summary: v.summary,
     highlights: lines(v.highlights),
     bestFor: lines(v.bestFor),
+    photos: lines(v.photos).filter((u) => /^https:\/\//.test(u)).slice(0, 20),
+    swatch: v.swatch,
   };
   await saveCar(car, { active: form.get("active") === "on", sortOrder: v.sortOrder, previousSlug: v.previousSlug || undefined });
   revalidateTag("fleet");
@@ -220,4 +225,13 @@ export async function saveRatesAction(_: FormState, form: FormData): Promise<For
   revalidateTag("fleet");
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+// ---------- Messages ----------
+
+export async function toggleLeadAction(form: FormData) {
+  await requireAdmin();
+  const id = String(form.get("id") ?? "");
+  if (id) await setLeadHandled(id, form.get("handled") === "1");
+  revalidatePath("/admin", "layout");
 }

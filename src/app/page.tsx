@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, PackageCheck, Snowflake, Truck } from "lucide-react";
 import { PhotoCredit } from "@/components/PhotoCredit";
-import { RouteMotion } from "@/components/motion/RouteMotion";
+import { ContactForm } from "@/components/ContactForm";
 import { photos } from "@/data/photos";
 import { TripSearchForm } from "@/components/TripSearchForm";
 import { TrustRow } from "@/components/TrustRow";
@@ -13,7 +13,6 @@ import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { getFleet } from "@/lib/fleet";
 import { faq } from "@/data/faq";
-import { guides } from "@/content/guides";
 import { faqSchema } from "@/lib/schema";
 import { site } from "@/config/site";
 
@@ -160,21 +159,6 @@ export default async function Home() {
         </p>
       </section>
 
-      <section className="wrap mt-20 grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <div>
-          <p className="eyebrow mb-2">Denver to the slopes</p>
-          <h2 className="font-display text-[30px] font-semibold leading-tight">From your door to 11,158 feet</h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-ink-soft">
-            The Traction Law zone on I-70 starts at Morrison, and from September through May every car needs rated tires or
-            chains. Ours leave Denver ready, so the only thing you check at the tunnel is the view.
-          </p>
-          <Link href="/guides/denver-to-breckenridge" className="mt-5 inline-flex items-center gap-1.5 font-semibold underline decoration-brand decoration-2 underline-offset-4">
-            Read the Denver to Breckenridge guide
-          </Link>
-        </div>
-        <RouteMotion />
-      </section>
-
       <section className="wrap mt-20">
         <p className="eyebrow mb-2">How delivery works</p>
         <h2 className="mb-8 font-display text-[30px] font-semibold">From booking to the trailhead</h2>
@@ -195,42 +179,21 @@ export default async function Home() {
           </ul>
         </div>
         <div className="card p-6">
-          <p className="eyebrow mb-2">Reviews</p>
-          <h2 className="font-display text-[22px] font-semibold">Read what guests say</h2>
-          <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-            Reviews from guests who book direct appear here after each trip. Until then, see our record on Turo and Google.
+          <p className="eyebrow mb-2">Not sure yet?</p>
+          <h2 className="font-display text-[22px] font-semibold">Ask us anything</h2>
+          <p className="mb-4 mt-2 text-[15px] leading-relaxed text-ink-soft">
+            Which car fits your group, whether we can meet a late flight, what I-70 looks like this week. We reply the same day.
           </p>
-          <Link href="/reviews" className="btn-ghost mt-5">
-            See reviews
-          </Link>
-        </div>
-      </section>
-
-      <section className="wrap mt-20">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow mb-2">Guides and tools</p>
-            <h2 className="font-display text-[30px] font-semibold">Plan the drive</h2>
-          </div>
-          <Link href="/guides" className="hidden font-semibold underline decoration-brand decoration-2 underline-offset-4 sm:inline">
-            All guides
-          </Link>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {guides.map(({ meta }) => (
-            <Link key={meta.slug} href={`/guides/${meta.slug}`} className="card p-5 transition hover:border-ink/40">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{meta.cluster} · {meta.readMinutes} min</span>
-              <span className="mt-3 block font-display text-[19px] font-semibold leading-snug">{meta.title}</span>
-            </Link>
-          ))}
+          <ContactForm placeholder="Your dates, where you're headed, how many people…" />
         </div>
       </section>
 
       <section className="wrap mt-20">
         <p className="eyebrow mb-2">FAQ</p>
         <h2 className="mb-6 font-display text-[30px] font-semibold">Before you book</h2>
-        <FaqList items={faq.slice(0, 8)} />
-        <JsonLd data={faqSchema(faq.slice(0, 8))} />
+        <FaqList items={faq.slice(0, 6)} />
+        <JsonLd data={faqSchema(faq.slice(0, 6))} />
+        <Link href="/faq" className="mt-4 inline-block font-semibold underline decoration-brand decoration-2 underline-offset-4">All questions</Link>
       </section>
 
       <CtaBand title={`Your car's ready for the mountains. Book ${site.shortName} direct.`} />
