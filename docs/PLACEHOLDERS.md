@@ -13,7 +13,7 @@
 | Policies: age, mileage, cancellation, tickets, young-driver fee | sample terms | `src/data/faq.ts`, `src/app/pricing-and-policies/page.tsx` |
 | Add-on prices, length discounts | sample prices | `src/lib/pricing.ts` |
 | About page story | sample copy | `src/app/about/page.tsx` |
-| Ski season banner (free roof box on 5+ day trips) | assumed offer | `src/components/Header.tsx`, `src/app/ski-rental-denver/page.tsx` |
+| Ski season offer | removed (free roof box on 5+ day trips was unconfirmed); add one back in `src/components/Header.tsx` once real | |
 | Monthly terms (2,500 miles, swaps) | sample terms | `src/app/monthly-car-rental-denver/page.tsx` |
 
 Facts that are verified (Oct 2026) and should be re-checked each July: Colorado daily rental fee $2.44 and congestion impact fee $3.13 (Colorado DOR), Traction Law rules (CDOT, Nov 2025).

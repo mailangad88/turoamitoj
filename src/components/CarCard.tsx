@@ -12,7 +12,7 @@ export function CarCard({ car, trip, booked = false }: { car: Car; trip?: (TripS
   const detail = `/cars/${car.slug}${trip ? tripQuery(trip) : ""}`;
   // With dates picked, go straight to the request form; add-ons can be added there or on the car page.
   const request =
-    trip && zone && zone.fee !== null ? `/book?${new URLSearchParams({ car: car.slug, start: trip.start, end: trip.end, zone: trip.zone })}` : null;
+    trip && zone ? `/book?${new URLSearchParams({ car: car.slug, start: trip.start, end: trip.end, zone: trip.zone })}` : null;
 
   return (
     <article className={`card flex flex-col overflow-hidden ${booked ? "opacity-70" : ""}`}>
@@ -38,7 +38,9 @@ export function CarCard({ car, trip, booked = false }: { car: Car; trip?: (TripS
           ) : q ? (
             <div>
               <div className="font-display text-[22px] font-semibold tabular-nums">{usd(q.total)}</div>
-              <div className="text-[12px] text-muted">all-in for {q.days} days, fees and tax included</div>
+              <div className="text-[12px] text-muted">
+                {zone?.fee === null ? `for ${q.days} days with tax and fees, plus a delivery quote` : `all-in for ${q.days} days, fees and tax included`}
+              </div>
             </div>
           ) : (
             <div>

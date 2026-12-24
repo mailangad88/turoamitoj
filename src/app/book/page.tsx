@@ -66,6 +66,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
           <div className="flex justify-between gap-3"><dt className="text-ink-soft">Colorado rental fees</dt><dd className="tabular-nums">{usd(q.coloradoFees)}</dd></div>
           <div className="flex justify-between gap-3 border-t border-line pt-2 text-[16px] font-semibold"><dt>Total</dt><dd className="tabular-nums">{usd(q.total)}</dd></div>
         </dl>
+        {zone.fee === null && <p className="mt-2 text-[12px] font-medium">Delivery to {zone.name.toLowerCase()} is quoted when we confirm.</p>}
         <p className="mt-2 text-[12px] text-muted">Refundable deposit hold: {usd(q.deposit)}</p>
         <Link href={`/cars/${car.slug}`} className="mt-4 inline-block text-[13px] underline">Change dates or add-ons</Link>
       </aside>

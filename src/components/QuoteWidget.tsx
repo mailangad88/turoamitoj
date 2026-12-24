@@ -60,9 +60,9 @@ export function QuoteWidget({ car, initial, bookingEngineUrl }: Props) {
         <div>
           <label htmlFor="q-zone" className="label">Delivery and return</label>
           <select id="q-zone" className="field" value={zoneId} onChange={(e) => setZoneId(e.target.value)}>
-            {zones.filter((z) => z.available && z.fee !== null).map((z) => (
+            {zones.filter((z) => z.available).map((z) => (
               <option key={z.id} value={z.id}>
-                {z.name} {z.fee ? `(+$${z.fee} each way)` : "(free)"}
+                {z.name} {z.fee === null ? "(delivery quoted)" : z.fee ? `(+$${z.fee} each way)` : "(free)"}
               </option>
             ))}
           </select>
@@ -106,6 +106,9 @@ export function QuoteWidget({ car, initial, bookingEngineUrl }: Props) {
             <dt>Total for {q.days} days</dt>
             <dd className="tabular-nums">{usd(q.total)}</dd>
           </div>
+          {zone?.fee === null && (
+            <p className="pt-1 text-[12px] font-medium text-ink">Delivery to {zone.name.toLowerCase()} is quoted after you send the request.</p>
+          )}
           <p className="pt-1 text-[12px] text-muted">
             Plus a refundable {usd(q.deposit)} deposit hold. Colorado fees are ${(coloradoFees.dailyRentalFee + coloradoFees.congestionImpactFee).toFixed(2)}/day for rentals of 30 days or less.
           </p>

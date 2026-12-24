@@ -15,7 +15,7 @@ export function Header() {
     <>
       <div className="bg-ink text-[13px] text-cream">
         <div className="wrap flex items-center justify-center gap-2 py-2 text-center">
-          <span>Ski season: free roof box on trips of 5 days or more.</span>
+          <span>Ski season: 4x4 Jeeps, Traction Law ready, delivered to your door.</span>
           <Link href="/ski-rental-denver" className="font-semibold text-brand underline-offset-4 hover:underline">
             See ski cars →
           </Link>

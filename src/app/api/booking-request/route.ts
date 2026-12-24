@@ -28,7 +28,7 @@ export async function POST(req: Request) {
   const startsAt = fromDenverLocal(r.start);
   const endsAt = fromDenverLocal(r.end);
   const days = startsAt && endsAt ? rentalDays(startsAt, endsAt) : 0;
-  if (!car || !zone || !startsAt || !endsAt || !days) {
+  if (!car || !zone || !zone.available || !startsAt || !endsAt || !days) {
     return NextResponse.json({ ok: false, error: "That car, delivery area or date range isn't available." }, { status: 422 });
   }
   if (startsAt.getTime() < Date.now() - 3600_000) {
@@ -51,7 +51,7 @@ export async function POST(req: Request) {
   const summary = [
     `New booking request: ${car.name}`,
     `${r.start} → ${r.end} (${days} days)`,
-    `Delivery: ${zone.name}${r.address ? `, ${r.address}` : ""}`,
+    `Delivery: ${zone.name}${zone.fee === null ? " (fee to quote)" : ""}${r.address ? `, ${r.address}` : ""}`,
     `Add-ons: ${r.addons.join(", ") || "none"}`,
     `Quoted total: ${usd(q.total)} (deposit ${usd(q.deposit)})`,
     `Guest: ${r.name} · ${r.email} · ${r.phone} · age ${r.driverAge}`,

@@ -12,7 +12,7 @@ function defaults() {
   s.setHours(10, 0, 0, 0);
   const e = new Date(s);
   e.setDate(e.getDate() + 3);
-  return { start: toLocalInput(s), end: toLocalInput(e) };
+  return { start: toLocalInput(s), end: toLocalInput(e), now: toLocalInput(new Date()) };
 }
 
 export function TripSearchForm({ compact = false, initial }: { compact?: boolean; initial?: { start?: string; end?: string; zone?: string } }) {
@@ -34,7 +34,7 @@ export function TripSearchForm({ compact = false, initial }: { compact?: boolean
     >
       <div>
         <label htmlFor="trip-start" className="label">Pickup</label>
-        <input id="trip-start" type="datetime-local" className="field" value={start} onChange={(e) => setStart(e.target.value)} required />
+        <input id="trip-start" type="datetime-local" className="field" value={start} min={d.now} onChange={(e) => setStart(e.target.value)} required />
       </div>
       <div>
         <label htmlFor="trip-end" className="label">Return</label>

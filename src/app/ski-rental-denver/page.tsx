@@ -32,7 +32,7 @@ export default function Page() {
                 and we check it at handoff.
               </p>
               <ul>
-                <li>Roof rails on the Grand Cherokee L; roof box free on trips of 5 days or more.</li>
+                <li>Roof rails on the Grand Cherokee L, with a roof box as an add-on.</li>
                 <li>Snow socks available as an add-on for storm days.</li>
                 <li>Delivered the evening before to your hotel or home, so you can beat the Saturday traffic.</li>
               </ul>
